@@ -1,0 +1,33 @@
+# Habit Tracker
+
+Native Android app in Kotlin and Jetpack Compose. This file only points to things; read each source when the task needs it, not upfront.
+
+## Where to look
+
+- **App behavior, validation, edge cases:** `specs/habit-tracker-design.md`
+- **Any UI work:** `specs/Habit Tracker — Design System & Screens.html`.
+- **Fonts:** `specs/Fonts/` (Inter, Manrope)
+
+If the two specs disagree, the Markdown wins for behavior and the HTML wins for looks.
+
+## Which skill to use
+
+Load the matching skill before writing or reviewing that kind of code:
+
+- Architecture, package structure: `android-module-structure`
+- ViewModels, screen state (MVI): `android-presentation-mvi`
+- Composables, theme: `android-compose-ui`
+- Data layer: `android-data-layer`
+- Dependency injection (Koin): `android-di-koin`
+- Navigation: `navigation-3`
+- Errors, `Result` types: `android-error-handling`
+- Tests: `android-testing`
+
+Use any other available skill when it fits the task. If a skill listed here is missing, say so instead of guessing its contents.
+
+## Rules
+
+- **Single module, layered packages.** Use the same package structure as the `android-module-structure` skill (core, feature, etc.), but as packages within `:app`, not separate modules.
+- **No tests unless asked.** Do not write tests unless the user explicitly requests them.
+- **Lazy mockup loading.** When building UI, read the HTML mockup file for that specific screen only; do not read the entire file upfront.
+- **Git hygiene.** `git add` every new file immediately after creating it. Create meaningful, modular commits at logical checkpoints; don't batch everything into one giant commit.
