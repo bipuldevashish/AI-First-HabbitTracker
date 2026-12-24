@@ -1,0 +1,22 @@
+# Files that control what CI enforces, what ships, or what agents are told to do.
+/.github/ @bipuldevashish
+/scripts/ @bipuldevashish
+/config/ @bipuldevashish
+/gradle/ @bipuldevashish
+/gradlew @bipuldevashish
+/gradlew.bat @bipuldevashish
+*.gradle.kts @bipuldevashish
+gradle.properties @bipuldevashish
+gradle.lockfile @bipuldevashish
+lint-baseline.xml @bipuldevashish
+lint.xml @bipuldevashish
+.editorconfig @bipuldevashish
+.gitleaks.toml @bipuldevashish
+.gitleaksignore @bipuldevashish
+AndroidManifest.xml @bipuldevashish
+/app/src/main/keepRules/ @bipuldevashish
+/app/src/test/**/architecture/ @bipuldevashish
+*.jks @bipuldevashish
+*.keystore @bipuldevashish
+/CLAUDE.md @bipuldevashish
+/.claude/ @bipuldevashish

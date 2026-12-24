@@ -28,7 +28,7 @@ Use any other available skill when it fits the task. If a skill listed here is m
 ## Rules
 
 - **Single module, layered packages.** Use the same package structure as the `android-module-structure` skill (core, feature, etc.), but as packages within `:app`, not separate modules.
-- **No tests unless asked.** Do not write tests unless the user explicitly requests them.
+- **Test changed logic.** Add or update unit tests whenever you add or change logic (ViewModels, domain, data). CI requires 70% coverage of changed lines, not counting composables, themes and DI.
 - **Lazy mockup loading.** When building UI, read the HTML mockup file for that specific screen only; do not read the entire file upfront.
 - **Git hygiene.** `git add` every new file immediately after creating it. Create meaningful, modular commits at logical checkpoints; don't batch everything into one giant commit.
 
@@ -38,3 +38,5 @@ Use any other available skill when it fits the task. If a skill listed here is m
 - **Formatting:** `./gradlew spotlessApply` fixes most of it.
 - **Failed PR:** `gh run view <run-id> --log-failed` shows the same table.
 - **Fix the cause; never weaken a check to make it pass.** Do not delete or disable tests, add suppressions, regenerate `app/lint-baseline.xml`, or loosen `config/detekt/detekt.yml`, `.editorconfig` or anything in `scripts/ci*` or `.github/`. If a check itself is wrong, say so and ask.
+- **Guardrails:** deleting or renaming a test, adding a suppression, or changing a check's configuration fails the PR. If it is really needed, explain why in the PR and ask the owner for the `guardrail-override` label. Never apply that label yourself.
+- **Dependencies:** exact versions only. After changing one, run `./gradlew :app:dependencies --write-locks` and commit `app/gradle.lockfile`.
