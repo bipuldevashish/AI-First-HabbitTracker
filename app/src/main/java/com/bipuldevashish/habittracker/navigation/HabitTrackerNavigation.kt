@@ -1,0 +1,48 @@
+package com.bipuldevashish.habittracker.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
+import com.bipuldevashish.habittracker.feature.habiteditor.presentation.HabitEditorRoute
+import com.bipuldevashish.habittracker.feature.habiteditor.presentation.HabitEditorScreen
+import com.bipuldevashish.habittracker.feature.stats.presentation.StatsRoute
+import com.bipuldevashish.habittracker.feature.stats.presentation.StatsScreen
+import com.bipuldevashish.habittracker.feature.today.presentation.TodayRoute
+import com.bipuldevashish.habittracker.feature.today.presentation.TodayScreen
+
+/** Connects the features. Clicks use [dropUnlessResumed], so a double tap cannot navigate twice. */
+@Composable
+fun HabitTrackerNavigation(modifier: Modifier = Modifier) {
+    val backStack = rememberNavBackStack(TodayRoute)
+    NavDisplay(
+        backStack = backStack,
+        modifier = modifier,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            // Gives every screen its own ViewModels.
+            rememberViewModelStoreNavEntryDecorator()
+        ),
+        entryProvider = entryProvider {
+            entry<TodayRoute> {
+                TodayScreen(
+                    onStatsClick = dropUnlessResumed { backStack.add(StatsRoute) },
+                    onAddHabitClick = dropUnlessResumed { backStack.add(HabitEditorRoute()) }
+                )
+            }
+            entry<StatsRoute> {
+                StatsScreen(onBackClick = dropUnlessResumed { backStack.removeLastOrNull() })
+            }
+            entry<HabitEditorRoute> { route ->
+                HabitEditorScreen(
+                    isNewHabit = route.habitId == null,
+                    onBackClick = dropUnlessResumed { backStack.removeLastOrNull() }
+                )
+            }
+        }
+    )
+}

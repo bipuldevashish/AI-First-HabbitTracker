@@ -1,3 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AI-First-HabbitTracker</string>
+    <string name="app_name">Habit Tracker</string>
+    <string name="navigate_back">Back</string>
+
+    <string name="today_title">Today</string>
+    <string name="today_open_stats">Open statistics</string>
+    <string name="today_add_habit">Add habit</string>
+    <string name="stats_title">Statistics</string>
+    <string name="habit_editor_title_new">New Habit</string>
+    <string name="habit_editor_title_edit">Edit Habit</string>
+
+    <string name="habit_icon_run">Run</string>
+    <string name="habit_icon_read">Read</string>
+    <string name="habit_icon_water">Water</string>
+    <string name="habit_icon_meditate">Meditate</string>
+    <string name="habit_icon_sleep">Sleep</string>
+    <string name="habit_icon_code">Code</string>
+    <string name="habit_icon_music">Music</string>
+    <string name="habit_icon_cook">Cook</string>
+    <string name="habit_icon_journal">Journal</string>
+    <string name="habit_icon_gym">Gym</string>
+    <string name="habit_icon_yoga">Yoga</string>
+    <string name="habit_icon_walk">Walk</string>
+    <string name="habit_icon_cycle">Cycle</string>
+    <string name="habit_icon_study">Study</string>
+    <string name="habit_icon_no_phone">No Phone</string>
+    <string name="habit_icon_vitamins">Vitamins</string>
+    <string name="habit_icon_language">Language</string>
+    <string name="habit_icon_gratitude">Gratitude</string>
+    <string name="habit_icon_health">Health</string>
+    <string name="habit_icon_organize">Organize</string>
 </resources>
