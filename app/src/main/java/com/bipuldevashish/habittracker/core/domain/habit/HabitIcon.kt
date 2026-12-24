@@ -1,4 +1,4 @@
-package com.bipuldevashish.habittracker.core.domain
+package com.bipuldevashish.habittracker.core.domain.habit
 
 /** The icons a habit can have, in picker order. [id] is what gets stored, so never change it. */
 enum class HabitIcon(val id: String) {
