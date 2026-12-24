@@ -80,8 +80,8 @@ def lint():
         yield "lint", path, line, f"{issue.get('id')}: {issue.get('message')}", "./gradlew lintDebug"
 
 
-def tests():
-    for report in glob.glob("app/build/test-results/testDebugUnitTest/*.xml"):
+def tests(results, sources, command_for):
+    for report in glob.glob(results, recursive=True):
         for case in ET.parse(report).getroot().iter("testcase"):
             bad = case.find("failure")
             if bad is None:
@@ -92,10 +92,50 @@ def tests():
             simple = cls.split(".")[-1].split("$")[0]
             found = re.search(r"at %s\S*\((\w+\.kt):(\d+)\)" % re.escape(cls), bad.text or "")
             filename = found.group(1) if found else simple + ".kt"
-            paths = glob.glob("app/src/test/**/" + filename, recursive=True)
+            paths = glob.glob(f"{sources}/**/{filename}", recursive=True)
             message = (bad.get("message") or (bad.text or "").split("\n")[0])
-            command = "./gradlew testDebugUnitTest --tests " + shlex.quote(f"{cls}.{name}")
-            yield "test", paths[0] if paths else cls, found.group(2) if found else None, f"{name}: {message}", command
+            line = found.group(2) if found else None
+            yield "test", paths[0] if paths else cls, line, f"{name}: {message}", command_for(cls, name)
+
+
+def unit_tests():
+    return tests(
+        "app/build/test-results/testDebugUnitTest/*.xml",
+        "app/src/test",
+        lambda cls, name: "./gradlew testDebugUnitTest --tests " + shlex.quote(f"{cls}.{name}"),
+    )
+
+
+def instrumented_tests():
+    return tests(
+        "app/build/outputs/androidTest-results/connected/**/*.xml",
+        "app/src/androidTest",
+        lambda cls, name: "./gradlew connectedDebugAndroidTest "
+        + shlex.quote(f"-Pandroid.testInstrumentationRunnerArguments.class={cls}#{name}"),
+    )
+
+
+def gradle_failure(out, suite, findings, notes):
+    log = read(os.path.join(out, suite + ".log"))
+    tasks = re.findall(r"^> Task (\S+) FAILED$", log, re.M)
+    found = [*compile_errors(log), *spotless(log)]
+    # Baselined or passing reports are not failures, so only read reports of failed tasks.
+    found += detekt() if ":app:detekt" in tasks else []
+    found += lint() if any(t.startswith(":app:lint") and "Vital" not in t for t in tasks) else []
+    found += unit_tests() if ":app:testDebugUnitTest" in tasks else []
+    found += instrumented_tests() if ":app:connectedDebugAndroidTest" in tasks else []
+    notes.append("Failed Gradle tasks: " + (", ".join(code(t) for t in tasks) or "none (the build itself failed)"))
+    if "dependency lock state" in log:
+        notes.append("Dependencies changed without the lockfile. Fix: " + code("./gradlew :app:dependencies --write-locks"))
+    if any(t.startswith(":app:minify") for t in tasks):
+        missing = re.findall(r"^-dontwarn (\S+)", read("app/build/outputs/mapping/release/missing_rules.txt"), re.M)
+        notes.append("R8 failed. Fix the missing dependency; add a keep rule in app/src/main/keepRules/ only if the "
+                     "class is really optional. Missing classes: " + clean(", ".join(missing) or "none listed", 800))
+    if not found:
+        for why in re.findall(r"\* What went wrong:\n(.*?)\n\n", log, re.S):
+            notes.append(clean(why, 800))
+        notes.append("Reproduce: " + code(f"./scripts/ci-local.sh {suite}"))
+    findings += found
 
 
 def secrets(out):
@@ -115,28 +155,15 @@ def main():
         failed = ["ci-local.sh (no checks ran)"]
 
     findings, notes = [], []
-    if "gradle" in failed:
-        log = read(os.path.join(out, "gradle.log"))
-        tasks = re.findall(r"^> Task (\S+) FAILED$", log, re.M)
-        findings += compile_errors(log)
-        findings += spotless(log)
-        # Baselined or passing reports are not failures, so only read reports of failed tasks.
-        findings += detekt() if ":app:detekt" in tasks else []
-        findings += lint() if any(t.startswith(":app:lint") for t in tasks) else []
-        findings += tests() if ":app:testDebugUnitTest" in tasks else []
-        notes.append("Failed Gradle tasks: " + (", ".join(code(t) for t in tasks) or "none (the build itself failed)"))
-        if "dependency lock state" in log:
-            notes.append("Dependencies changed without the lockfile. Fix: " + code("./gradlew :app:dependencies --write-locks"))
-        if not findings:
-            for why in re.findall(r"\* What went wrong:\n(.*?)\n\n", log, re.S):
-                notes.append(clean(why, 800))
-            notes.append("Reproduce: " + code("./scripts/ci-local.sh gradle"))
+    for suite in ("gradle", "instrumented", "release"):
+        if suite in failed:
+            gradle_failure(out, suite, findings, notes)
     if "secrets" in failed:
         leaks = list(secrets(out))
         findings += leaks
         if not leaks:
             notes.append("Secret scan could not run: " + clean(read(os.path.join(out, "secrets.log"))[-500:], 500))
-    for check in ("coverage", "diff"):
+    for check in ("coverage", "diff", "size"):
         result = json.loads(read(os.path.join(out, check + ".json")) or "{}")
         findings += [tuple(f) for f in result.get("findings", [])]
         notes += [clean(n, 2000) for n in result.get("notes", [])]

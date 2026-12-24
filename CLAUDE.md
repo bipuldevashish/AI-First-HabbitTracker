@@ -35,6 +35,7 @@ Use any other available skill when it fits the task. If a skill listed here is m
 ## CI
 
 - **Before every push:** `git add` your changes, then run `./scripts/ci-local.sh`. It runs the same script as the required PR checks and ends with a table of each problem and the command to reproduce it.
+- **After a merge:** CI also runs `./scripts/ci-local.sh release` (minified build and size report) and `./scripts/ci-local.sh instrumented` on emulators. Run `release` yourself after adding a library or using reflection or serialization, since R8 problems only show up there.
 - **Formatting:** `./gradlew spotlessApply` fixes most of it.
 - **Failed PR:** `gh run view <run-id> --log-failed` shows the same table.
 - **Fix the cause; never weaken a check to make it pass.** Do not delete or disable tests, add suppressions, regenerate `app/lint-baseline.xml`, or loosen `config/detekt/detekt.yml`, `.editorconfig` or anything in `scripts/ci*` or `.github/`. If a check itself is wrong, say so and ask.
