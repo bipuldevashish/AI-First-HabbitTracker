@@ -1,4 +1,4 @@
-package com.bipuldevashish.ai_first_habbittracker
+package com.bipuldevashish.habittracker
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,7 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.bipuldevashish.ai_first_habbittracker.ui.theme.AIFirstHabbitTrackerTheme
+import com.bipuldevashish.habittracker.ui.theme.AIFirstHabbitTrackerTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

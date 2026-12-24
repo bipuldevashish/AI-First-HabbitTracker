@@ -1,4 +1,4 @@
-package com.bipuldevashish.ai_first_habbittracker
+package com.bipuldevashish.habittracker
 
 import org.junit.Test
 

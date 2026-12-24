@@ -1,4 +1,4 @@
-package com.bipuldevashish.ai_first_habbittracker.ui.theme
+package com.bipuldevashish.habittracker.ui.theme
 
 import android.app.Activity
 import android.os.Build

@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.bipuldevashish.ai_first_habbittracker"
+    namespace = "com.bipuldevashish.habittracker"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.bipuldevashish.ai_first_habbittracker"
+        applicationId = "com.bipuldevashish.habittracker"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
