@@ -125,6 +125,8 @@ def main():
         findings += lint() if any(t.startswith(":app:lint") for t in tasks) else []
         findings += tests() if ":app:testDebugUnitTest" in tasks else []
         notes.append("Failed Gradle tasks: " + (", ".join(code(t) for t in tasks) or "none (the build itself failed)"))
+        if "dependency lock state" in log:
+            notes.append("Dependencies changed without the lockfile. Fix: " + code("./gradlew :app:dependencies --write-locks"))
         if not findings:
             for why in re.findall(r"\* What went wrong:\n(.*?)\n\n", log, re.S):
                 notes.append(clean(why, 800))
@@ -134,6 +136,12 @@ def main():
         findings += leaks
         if not leaks:
             notes.append("Secret scan could not run: " + clean(read(os.path.join(out, "secrets.log"))[-500:], 500))
+    for check in ("coverage", "diff"):
+        result = json.loads(read(os.path.join(out, check + ".json")) or "{}")
+        findings += [tuple(f) for f in result.get("findings", [])]
+        notes += [clean(n, 2000) for n in result.get("notes", [])]
+        if check in failed and not result:
+            notes.append(f"{check} could not run: " + clean(read(os.path.join(out, check + ".log"))[-500:], 500))
     if "wrapper" in failed:
         notes.append("Wrapper check: " + clean(read(os.path.join(out, "wrapper.log"))))
         notes.append("Reproduce: " + code("./scripts/ci/verify-wrapper.sh"))

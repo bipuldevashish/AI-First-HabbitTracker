@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.spotless)
     alias(libs.plugins.detekt)
+    alias(libs.plugins.kover)
 }
 
 android {
@@ -65,6 +66,35 @@ detekt {
     source.setFrom("src/main/java", "src/test/java", "src/androidTest/java")
 }
 
+kover {
+    reports {
+        filters {
+            excludes {
+                // UI and wiring that JVM unit tests cannot run; instrumented tests cover these.
+                androidGeneratedClasses()
+                annotatedBy("androidx.compose.runtime.Composable")
+                classes("*.MainActivity*", "*.ComposableSingletons*")
+                packages("*.theme", "*.di")
+            }
+        }
+    }
+}
+
+// Update after changing dependencies: ./gradlew :app:dependencies --write-locks
+dependencyLocking {
+    lockMode = LockMode.STRICT
+}
+listOf(
+    "debugRuntimeClasspath",
+    "releaseRuntimeClasspath",
+    "debugUnitTestRuntimeClasspath",
+    "debugAndroidTestRuntimeClasspath"
+).forEach { name ->
+    configurations.matching { it.name == name }.configureEach {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
@@ -75,6 +105,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     testImplementation(libs.junit)
+    testImplementation(libs.konsist)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

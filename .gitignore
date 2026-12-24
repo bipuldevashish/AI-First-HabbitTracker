@@ -13,3 +13,5 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Written by --write-locks but always empty; app/gradle.lockfile is the real one
+/settings-gradle.lockfile

@@ -1,0 +1,30 @@
+name: Guardrails
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guardrails-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # Do not add an `if:` here: GitHub counts a skipped required check as passed.
+  guardrails:
+    name: guardrails
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: ./scripts/ci-local.sh guardrails
+        env:
+          CI_BASE: origin/${{ github.base_ref }}
+          # Only the run started by the owner applying the label is exempt, so the label
+          # does not carry over to later pushes and a bot cannot grant it to itself.
+          GUARDRAIL_OVERRIDE: ${{ github.event.action == 'labeled' && github.event.label.name == 'guardrail-override' && github.event.sender.login == github.repository_owner }}
