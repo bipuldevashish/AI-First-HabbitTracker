@@ -3,7 +3,7 @@ package com.bipuldevashish.habittracker.core.designsystem.icon
 import assertk.assertThat
 import assertk.assertions.containsExactly
 import assertk.assertions.hasSize
-import com.bipuldevashish.habittracker.core.domain.HabitIcon
+import com.bipuldevashish.habittracker.core.domain.habit.HabitIcon
 import org.junit.jupiter.api.Test
 
 class HabitIconResourcesTest {

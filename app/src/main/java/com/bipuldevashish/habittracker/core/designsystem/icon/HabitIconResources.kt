@@ -3,7 +3,7 @@ package com.bipuldevashish.habittracker.core.designsystem.icon
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.bipuldevashish.habittracker.R
-import com.bipuldevashish.habittracker.core.domain.HabitIcon
+import com.bipuldevashish.habittracker.core.domain.habit.HabitIcon
 
 @get:DrawableRes
 val HabitIcon.drawableRes: Int
