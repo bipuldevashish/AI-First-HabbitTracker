@@ -31,3 +31,10 @@ Use any other available skill when it fits the task. If a skill listed here is m
 - **No tests unless asked.** Do not write tests unless the user explicitly requests them.
 - **Lazy mockup loading.** When building UI, read the HTML mockup file for that specific screen only; do not read the entire file upfront.
 - **Git hygiene.** `git add` every new file immediately after creating it. Create meaningful, modular commits at logical checkpoints; don't batch everything into one giant commit.
+
+## CI
+
+- **Before every push:** `git add` your changes, then run `./scripts/ci-local.sh`. It runs the same script as the required PR checks and ends with a table of each problem and the command to reproduce it.
+- **Formatting:** `./gradlew spotlessApply` fixes most of it.
+- **Failed PR:** `gh run view <run-id> --log-failed` shows the same table.
+- **Fix the cause; never weaken a check to make it pass.** Do not delete or disable tests, add suppressions, regenerate `app/lint-baseline.xml`, or loosen `config/detekt/detekt.yml`, `.editorconfig` or anything in `scripts/ci*` or `.github/`. If a check itself is wrong, say so and ask.

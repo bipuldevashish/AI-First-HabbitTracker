@@ -1,16 +1,18 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.spotless)
+    alias(libs.plugins.detekt)
 }
 
 android {
-    namespace = "com.bipuldevashish.ai_first_habbittracker"
+    namespace = "com.bipuldevashish.habittracker"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.bipuldevashish.ai_first_habbittracker"
+        applicationId = "com.bipuldevashish.habittracker"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -34,6 +36,33 @@ android {
     buildFeatures {
         compose = true
     }
+    lint {
+        warningsAsErrors = true
+        baseline = file("lint-baseline.xml")
+        // These depend on what was released today, so they would break unchanged code.
+        disable += setOf(
+            "AndroidGradlePluginVersion",
+            "GradleDependency",
+            "NewerVersionAvailable"
+        )
+    }
+}
+
+spotless {
+    kotlin {
+        target("src/**/*.kt")
+        ktlint()
+    }
+    kotlinGradle {
+        target("*.gradle.kts")
+        ktlint()
+    }
+}
+
+detekt {
+    buildUponDefaultConfig = true
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+    source.setFrom("src/main/java", "src/test/java", "src/androidTest/java")
 }
 
 dependencies {
