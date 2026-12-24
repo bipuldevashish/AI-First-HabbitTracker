@@ -2,8 +2,8 @@ package com.bipuldevashish.habittracker.architecture
 
 import com.lemonappdev.konsist.api.Konsist
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
 
 /** Enforces the dependency rules of the android-module-structure skill on packages inside :app. */
 class ArchitectureTest {
@@ -59,7 +59,7 @@ class ArchitectureTest {
         val violations = files.flatMap { file ->
             file.imports.filter { forbidden(file, it.name) }.map { "${file.projectPath} imports ${it.name}" }
         }
-        assertTrue(violations.joinToString("; "), violations.isEmpty())
+        assertTrue(violations.isEmpty(), violations.joinToString("; "))
     }
 
     private companion object {
