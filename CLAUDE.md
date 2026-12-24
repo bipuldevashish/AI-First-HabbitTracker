@@ -41,3 +41,7 @@ Use any other available skill when it fits the task. If a skill listed here is m
 - **Fix the cause; never weaken a check to make it pass.** Do not delete or disable tests, add suppressions, regenerate `app/lint-baseline.xml`, or loosen `config/detekt/detekt.yml`, `.editorconfig` or anything in `scripts/ci*` or `.github/`. If a check itself is wrong, say so and ask.
 - **Guardrails:** deleting or renaming a test, adding a suppression, or changing a check's configuration fails the PR. If it is really needed, explain why in the PR and ask the owner for the `guardrail-override` label. Never apply that label yourself.
 - **Dependencies:** exact versions only. After changing one, run `./gradlew :app:dependencies --write-locks` and commit `app/gradle.lockfile`.
+
+## Releases
+
+Only the owner releases. In a PR, raise `versionCode` and `versionName` in `app/build.gradle.kts`. After it is merged, the owner pushes a tag matching `versionName` (for example `v1.1`) on `main` and approves the `release` environment; `.github/workflows/release.yml` then signs and publishes to GitHub Releases. Agents never create tags or handle signing keys.

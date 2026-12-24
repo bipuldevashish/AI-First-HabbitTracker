@@ -18,5 +18,6 @@ AndroidManifest.xml @bipuldevashish
 /app/src/test/**/architecture/ @bipuldevashish
 *.jks @bipuldevashish
 *.keystore @bipuldevashish
+*.p12 @bipuldevashish
 /CLAUDE.md @bipuldevashish
 /.claude/ @bipuldevashish

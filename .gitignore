@@ -15,3 +15,7 @@
 local.properties
 # Written by --write-locks but always empty; app/gradle.lockfile is the real one
 /settings-gradle.lockfile
+# Signing keys never belong in the repository
+*.jks
+*.keystore
+*.p12
