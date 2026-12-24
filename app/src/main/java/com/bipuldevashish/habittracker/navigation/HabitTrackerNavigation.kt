@@ -8,8 +8,8 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.bipuldevashish.habittracker.feature.habiteditor.presentation.HabitEditorRoot
 import com.bipuldevashish.habittracker.feature.habiteditor.presentation.HabitEditorRoute
-import com.bipuldevashish.habittracker.feature.habiteditor.presentation.HabitEditorScreen
 import com.bipuldevashish.habittracker.feature.stats.presentation.StatsRoute
 import com.bipuldevashish.habittracker.feature.stats.presentation.StatsScreen
 import com.bipuldevashish.habittracker.feature.today.presentation.TodayRoute
@@ -38,9 +38,10 @@ fun HabitTrackerNavigation(modifier: Modifier = Modifier) {
                 StatsScreen(onBackClick = dropUnlessResumed { backStack.removeLastOrNull() })
             }
             entry<HabitEditorRoute> { route ->
-                HabitEditorScreen(
-                    isNewHabit = route.habitId == null,
-                    onBackClick = dropUnlessResumed { backStack.removeLastOrNull() }
+                HabitEditorRoot(
+                    route = route,
+                    // Saving can finish while the app is in the background, so this must not need a resumed screen.
+                    onClose = { if (backStack.lastOrNull() == route) backStack.removeLastOrNull() }
                 )
             }
         }

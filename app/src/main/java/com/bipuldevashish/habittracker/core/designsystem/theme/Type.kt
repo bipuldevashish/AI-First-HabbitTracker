@@ -58,6 +58,7 @@ internal val HabitTypography = Typography(
     titleMedium = HabitTextStyles.Title,
     bodyLarge = HabitTextStyles.Body,
     bodyMedium = HabitTextStyles.Body,
+    bodySmall = HabitTextStyles.Body.copy(fontSize = 12.sp),
     labelLarge = HabitTextStyles.Button,
     labelSmall = HabitTextStyles.Caption
 )

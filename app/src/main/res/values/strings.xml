@@ -9,6 +9,24 @@
     <string name="stats_title">Statistics</string>
     <string name="habit_editor_title_new">New Habit</string>
     <string name="habit_editor_title_edit">Edit Habit</string>
+    <string name="habit_editor_change_icon">Tap to change icon</string>
+    <string name="habit_editor_choose_icon">Choose icon</string>
+    <string name="habit_editor_name">Name</string>
+    <string name="habit_editor_name_missing">Enter a name</string>
+    <string name="habit_editor_repeat_on">Repeat on</string>
+    <string name="habit_editor_days_missing">Choose at least one day</string>
+    <string name="habit_editor_save_new">Save Habit</string>
+    <string name="habit_editor_save_edit">Save Changes</string>
+    <string name="habit_editor_discard">Discard Habit</string>
+    <string name="habit_editor_delete">Delete Habit</string>
+    <string name="habit_editor_delete_title">Delete this habit?</string>
+    <string name="habit_editor_delete_message">Its completion history will be deleted too. This can\'t be undone.</string>
+    <string name="habit_editor_delete_confirm">Delete</string>
+    <string name="habit_editor_delete_cancel">Cancel</string>
+
+    <string name="error_disk_full">Your phone\'s storage is full. Free up some space and try again.</string>
+    <string name="error_habit_not_found">This habit no longer exists.</string>
+    <string name="error_unknown">Something went wrong. Try again.</string>
 
     <string name="habit_icon_run">Run</string>
     <string name="habit_icon_read">Read</string>
