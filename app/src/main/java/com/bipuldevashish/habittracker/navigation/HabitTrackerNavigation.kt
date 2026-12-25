@@ -2,7 +2,6 @@ package com.bipuldevashish.habittracker.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -11,8 +10,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.bipuldevashish.habittracker.feature.habiteditor.presentation.HabitEditorRoot
 import com.bipuldevashish.habittracker.feature.habiteditor.presentation.HabitEditorRoute
+import com.bipuldevashish.habittracker.feature.stats.presentation.StatsRoot
 import com.bipuldevashish.habittracker.feature.stats.presentation.StatsRoute
-import com.bipuldevashish.habittracker.feature.stats.presentation.StatsScreen
 import com.bipuldevashish.habittracker.feature.today.presentation.TodayRoot
 import com.bipuldevashish.habittracker.feature.today.presentation.TodayRoute
 
@@ -21,9 +20,15 @@ import com.bipuldevashish.habittracker.feature.today.presentation.TodayRoute
 fun HabitTrackerNavigation(modifier: Modifier = Modifier) {
     val backStack = rememberNavBackStack(TodayRoute)
 
-    fun openFromToday(route: NavKey) {
-        if (backStack.lastOrNull() == TodayRoute) backStack.add(route)
+    fun open(route: NavKey, from: NavKey) {
+        if (backStack.lastOrNull() == from) backStack.add(route)
     }
+
+    // Saving can finish while the app is in the background, so this must not need a resumed screen.
+    fun close(route: NavKey) {
+        if (backStack.lastOrNull() == route) backStack.removeLastOrNull()
+    }
+
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
@@ -35,19 +40,18 @@ fun HabitTrackerNavigation(modifier: Modifier = Modifier) {
         entryProvider = entryProvider {
             entry<TodayRoute> {
                 TodayRoot(
-                    onNavigateToStats = { openFromToday(StatsRoute) },
-                    onNavigateToEditor = { habitId -> openFromToday(HabitEditorRoute(habitId)) }
+                    onNavigateToStats = { open(StatsRoute, from = TodayRoute) },
+                    onNavigateToEditor = { habitId -> open(HabitEditorRoute(habitId), from = TodayRoute) }
                 )
             }
             entry<StatsRoute> {
-                StatsScreen(onBackClick = dropUnlessResumed { backStack.removeLastOrNull() })
+                StatsRoot(
+                    onNavigateBack = { close(StatsRoute) },
+                    onNavigateToEditor = { habitId -> open(HabitEditorRoute(habitId), from = StatsRoute) }
+                )
             }
             entry<HabitEditorRoute> { route ->
-                HabitEditorRoot(
-                    route = route,
-                    // Saving can finish while the app is in the background, so this must not need a resumed screen.
-                    onClose = { if (backStack.lastOrNull() == route) backStack.removeLastOrNull() }
-                )
+                HabitEditorRoot(route = route, onClose = { close(route) })
             }
         }
     )

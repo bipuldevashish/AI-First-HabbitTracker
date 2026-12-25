@@ -18,6 +18,17 @@
     <string name="today_nothing_scheduled_title">Nothing scheduled today</string>
     <string name="today_nothing_scheduled_message">Your habits will be back on their next scheduled day</string>
     <string name="stats_title">Statistics</string>
+    <string name="stats_this_week">This Week</string>
+    <string name="stats_percent">%1$d%%</string>
+    <string name="stats_best_streak">Best Streak</string>
+    <string name="stats_active">Active</string>
+    <string name="stats_activity">Activity</string>
+    <string name="stats_week_label">W%1$d</string>
+    <string name="stats_day_description">%1$s: %2$d / %3$d</string>
+    <string name="stats_legend_less">Less</string>
+    <string name="stats_legend_more">More</string>
+    <string name="stats_streaks">Streaks</string>
+    <string name="stats_best">Best: %1$d</string>
     <string name="habit_editor_title_new">New Habit</string>
     <string name="habit_editor_title_edit">Edit Habit</string>
     <string name="habit_editor_change_icon">Tap to change icon</string>
