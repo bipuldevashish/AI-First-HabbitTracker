@@ -2,4 +2,6 @@
 <resources>
     <!-- Same as HabitColors.Background; shown before Compose draws its first frame. -->
     <color name="background">#FF0F0F15</color>
+    <!-- Same as HabitColors.Primary. -->
+    <color name="launcher_background">#FF6C63FF</color>
 </resources>
