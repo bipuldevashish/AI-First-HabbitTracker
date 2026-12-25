@@ -25,7 +25,8 @@ A habit tracker for Android. Tick off today's habits, build streaks, and see how
 - [Getting started](#getting-started)
 - [Testing and CI](#testing-and-ci)
 - [Built with AI](#built-with-ai)
-- [Credits](#credits)
+- [Contact](#contact)
+- [License and credits](#license-and-credits)
 
 ## Features
 
@@ -118,6 +119,12 @@ This project is also an experiment in building a full app with an AI coding agen
 
 Each feature was built on its own branch and merged through a pull request.
 
-## Credits
+## Contact
+
+Made by **Bipul Devashish**: [bipuldevashish@gmail.com](mailto:bipuldevashish@gmail.com) · [GitHub](https://github.com/bipuldevashish)
+
+## License and credits
+
+The code is available under the [MIT License](LICENSE).
 
 [Inter](https://github.com/rsms/inter) and [Manrope](https://github.com/googlefonts/manrope) are used under the SIL Open Font License. The license texts are in [`specs/Fonts`](specs/Fonts).
