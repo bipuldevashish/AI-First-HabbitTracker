@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
@@ -12,13 +13,17 @@ import com.bipuldevashish.habittracker.feature.habiteditor.presentation.HabitEdi
 import com.bipuldevashish.habittracker.feature.habiteditor.presentation.HabitEditorRoute
 import com.bipuldevashish.habittracker.feature.stats.presentation.StatsRoute
 import com.bipuldevashish.habittracker.feature.stats.presentation.StatsScreen
+import com.bipuldevashish.habittracker.feature.today.presentation.TodayRoot
 import com.bipuldevashish.habittracker.feature.today.presentation.TodayRoute
-import com.bipuldevashish.habittracker.feature.today.presentation.TodayScreen
 
-/** Connects the features. Clicks use [dropUnlessResumed], so a double tap cannot navigate twice. */
+/** Connects the features. Every step checks where the user is first, so a double tap cannot navigate twice. */
 @Composable
 fun HabitTrackerNavigation(modifier: Modifier = Modifier) {
     val backStack = rememberNavBackStack(TodayRoute)
+
+    fun openFromToday(route: NavKey) {
+        if (backStack.lastOrNull() == TodayRoute) backStack.add(route)
+    }
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
@@ -29,9 +34,9 @@ fun HabitTrackerNavigation(modifier: Modifier = Modifier) {
         ),
         entryProvider = entryProvider {
             entry<TodayRoute> {
-                TodayScreen(
-                    onStatsClick = dropUnlessResumed { backStack.add(StatsRoute) },
-                    onAddHabitClick = dropUnlessResumed { backStack.add(HabitEditorRoute()) }
+                TodayRoot(
+                    onNavigateToStats = { openFromToday(StatsRoute) },
+                    onNavigateToEditor = { habitId -> openFromToday(HabitEditorRoute(habitId)) }
                 )
             }
             entry<StatsRoute> {

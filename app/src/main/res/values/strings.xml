@@ -6,6 +6,17 @@
     <string name="today_title">Today</string>
     <string name="today_open_stats">Open statistics</string>
     <string name="today_add_habit">Add habit</string>
+    <string name="today_progress">Daily progress</string>
+    <string name="today_progress_fraction">%1$d / %2$d</string>
+    <string name="today_no_streak">No streak yet</string>
+    <plurals name="today_streak">
+        <item quantity="one">%d day streak</item>
+        <item quantity="other">%d day streak</item>
+    </plurals>
+    <string name="today_no_habits_title">No habits yet</string>
+    <string name="today_no_habits_message">Tap + to add your first habit</string>
+    <string name="today_nothing_scheduled_title">Nothing scheduled today</string>
+    <string name="today_nothing_scheduled_message">Your habits will be back on their next scheduled day</string>
     <string name="stats_title">Statistics</string>
     <string name="habit_editor_title_new">New Habit</string>
     <string name="habit_editor_title_edit">Edit Habit</string>
