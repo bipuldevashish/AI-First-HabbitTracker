@@ -69,7 +69,7 @@ jobs:
           prerelease=()
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then prerelease=(--prerelease); fi
           gh release create "$GITHUB_REF_NAME" signed/* --verify-tag --generate-notes \
-            --title "Habit Tracker ${GITHUB_REF_NAME#v}" "${prerelease[@]}"
+            --title "Tickstreak ${GITHUB_REF_NAME#v}" "${prerelease[@]}"
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

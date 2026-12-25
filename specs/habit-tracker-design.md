@@ -1,4 +1,4 @@
-# Habit Tracker App — Requirements
+# Tickstreak (Habit Tracker App) — Requirements
 
 ## Purpose
 

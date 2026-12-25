@@ -1,4 +1,4 @@
-# Habit Tracker
+# Tickstreak (habit tracker)
 
 Native Android app in Kotlin and Jetpack Compose. This file only points to things; read each source when the task needs it, not upfront.
 
