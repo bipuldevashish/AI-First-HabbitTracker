@@ -25,13 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -42,10 +36,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bipuldevashish.habittracker.R
+import com.bipuldevashish.habittracker.core.designsystem.component.dashedBorder
 import com.bipuldevashish.habittracker.core.designsystem.icon.drawableRes
 import com.bipuldevashish.habittracker.core.designsystem.icon.labelRes
 import com.bipuldevashish.habittracker.core.designsystem.theme.HabitColors
@@ -68,7 +62,7 @@ internal fun SelectedIcon(icon: HabitIcon, isDashed: Boolean, onClick: () -> Uni
     ) {
         val shape = RoundedCornerShape(20.dp)
         val border = if (isDashed) {
-            Modifier.dashedBorder(width = 2.dp, color = HabitColors.Primary, radius = 20.dp)
+            Modifier.dashedBorder(width = 2.dp, color = HabitColors.Primary, radius = 20.dp, dash = 6.dp)
         } else {
             Modifier.border(width = 2.dp, color = HabitColors.Primary, shape = shape)
         }
@@ -231,16 +225,4 @@ private fun DayOption(day: DayOfWeek, isSelected: Boolean, onToggle: () -> Unit,
 @Composable
 private fun SectionLabel(text: String) {
     Text(text = text.uppercase(), color = HabitColors.TextTertiary, style = HabitTextStyles.Caption)
-}
-
-private fun Modifier.dashedBorder(width: Dp, color: Color, radius: Dp): Modifier = drawBehind {
-    val stroke = width.toPx()
-    val dash = 6.dp.toPx()
-    drawRoundRect(
-        color = color,
-        topLeft = Offset(stroke / 2, stroke / 2),
-        size = Size(size.width - stroke, size.height - stroke),
-        cornerRadius = CornerRadius(radius.toPx() - stroke / 2),
-        style = Stroke(width = stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash)))
-    )
 }
