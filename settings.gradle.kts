@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AI-First-HabbitTracker"
+rootProject.name = "Tickstreak"
 include(":app")

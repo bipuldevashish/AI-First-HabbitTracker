@@ -6,8 +6,8 @@
 
 A habit tracker for Android. Tick off today's habits, build streaks, and see how your month is going.
 
-[![PR checks](https://github.com/bipuldevashish/AI-First-HabbitTracker/actions/workflows/pr.yml/badge.svg?branch=main)](https://github.com/bipuldevashish/AI-First-HabbitTracker/actions/workflows/pr.yml)
-[![Main and nightly](https://github.com/bipuldevashish/AI-First-HabbitTracker/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/bipuldevashish/AI-First-HabbitTracker/actions/workflows/main.yml)
+[![PR checks](https://github.com/bipuldevashish/tickstreak/actions/workflows/pr.yml/badge.svg?branch=main)](https://github.com/bipuldevashish/tickstreak/actions/workflows/pr.yml)
+[![Main and nightly](https://github.com/bipuldevashish/tickstreak/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/bipuldevashish/tickstreak/actions/workflows/main.yml)
 ![Kotlin 2.5.0](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-34A853?logo=android&logoColor=white)
 
@@ -87,8 +87,8 @@ Some decisions behind the code:
 You need a recent Android Studio that supports Android Gradle Plugin 9.5, and a device or emulator with Android 8.0 (API 26) or newer.
 
 ```bash
-git clone https://github.com/bipuldevashish/AI-First-HabbitTracker.git
-cd AI-First-HabbitTracker
+git clone https://github.com/bipuldevashish/tickstreak.git
+cd tickstreak
 ./gradlew installDebug
 ```
 
